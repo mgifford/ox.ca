@@ -76,6 +76,14 @@ exclude:
   - presentations/AGENTS.md
   - presentations/README.md
   - presentations/README-whisper.md
+  - presentations/FWD50-Independence/README.md
+  - presentations/FWD50-Independence/img/README.md
+  - presentations/ca-slides/assets/README-logos.md
+  - presentations/ca-slides/assets/drupal/BUILD-SUMMARY.md
+  - presentations/ca-slides/assets/drupal/README.md
+  - presentations/ca-slides/assets/drupal/SPRITE-USAGE.md
+  - presentations/drupal-camp-ottawa/README.md
+  - presentations/unosw-2026/README.md
   - presentations/whisper-demo-slides.html
   - presentations/Open-source-a11y-tools/deck.md
   - presentations/drupal-camp-ottawa/deck.md
