@@ -910,3 +910,35 @@ Atlas failing audits:
 - [Schema.org Person](https://schema.org/Person)
 - [Schema.org ProfilePage](https://schema.org/ProfilePage)
 - [llms.txt proposal](https://llmstxt.org/)
+
+## 12. Lessons learned
+
+### Jekyll and GitHub Pages
+
+- `site.lang: en-ca` is a literal key, not the site language. Use `lang: en-CA`; Jekyll reads `site.lang`.
+- GitHub Pages uses `jekyll-titles-from-headings`; without an explicit front-matter title, the first heading becomes the page title. This produced “In Brief | Mike Gifford”.
+- `jekyll-sitemap` only includes pages marked `sitemap: true` when a global default sets `sitemap: false`. This kept redirects, demos, and documentation out of the index.
+- GitHub Pages also runs optional front matter and README-index plugins. Exclude presentation READMEs, deck sources, and internal docs or they become public HTML pages.
+- HTML pages with YAML front matter cannot be passed directly to `html-validate`; validate the built `_site` output and ignore source redirect stubs in `.htmlvalidateignore`.
+
+### CI and link checking
+
+- QA and Quality Checks only run on `main`. Pushing a feature branch does not exercise the gates.
+- `lychee-action@v2.0.2` defaults to lychee v0.16.1, which does not support `--root-dir`. Pin a newer lychee version or use the floating `@v2` action.
+- A duplicate built-site link check is fragile because external/CDN responses vary in CI. Keep one strict source link check (QA) and let the built-site check be informational or removed.
+- Generated slide exports had lowercase doctypes and duplicate/empty landmark labels. Normalize generated HTML before committing; validate the built presentation pages, not just hand-written pages.
+
+### DNS and HTTPS
+
+- GitHub Pages apex: four A records and four AAAA records, DNS-only. Do not leave Cloudflare proxying the apex.
+- `www` must be a CNAME to `<user>.github.io`, not to the apex. A CNAME to the apex produces `InvalidDNSError`.
+- A Cloudflare Redirect Rule only runs when the hostname has a proxied DNS record. Deleting `www` removes the hostname before the rule can run.
+- GitHub issues the `www` certificate only if the `www` CNAME resolves when the certificate is requested. A later DNS fix may not reissue it; use a Cloudflare redirect or keep only the apex.
+- macOS can cache a negative DNS answer even after public DNS is correct. Flush with `sudo dscacheutil -flushcache` and `sudo killall -HUP mDNSResponder`.
+
+### Performance and discoverability
+
+- A 4.1 MB, 4480 px portrait displayed at 240 px produced a 21.8 s LCP. A 480 px WebP at about 20 KB brought LCP to about 1.4 s.
+- Set `sizes` to the actual displayed width, not `90vw`, or the browser downloads an unnecessarily large image.
+- The home page should answer who, what, and how to contact in the first paragraph. `llms.txt`, `Person`/`ProfilePage` JSON-LD, per-talk `PresentationDigitalDocument` schema, and a small sitemap are more useful than an inflated one.
+- `https://ox.ca/#person` is now a real entity definition; Atlas can reference it instead of duplicating a thin `Person` stub.
