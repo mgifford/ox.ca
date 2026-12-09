@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" data-theme="default-high-contrast">
   <head>
     <meta charset="UTF-8" />
@@ -2982,7 +2982,7 @@ input:focus-visible {
           <header class="one-page-slide-card__header">
             <p class="one-page-slide-card__eyebrow">Slide 1</p>
           </header>
-          <article class="slide" data-slide-index="0" data-kind="title" aria-label="Slide 1">
+          <article class="slide" data-slide-index="0" data-kind="title">
             <div class="slide__content">
               <article class="slide-card slide-card--title">
                 <div class="slide-card__content">
@@ -3008,7 +3008,7 @@ input:focus-visible {
           <header class="one-page-slide-card__header">
             <p class="one-page-slide-card__eyebrow">Slide 2</p>
           </header>
-          <article class="slide" data-slide-index="1" data-kind="content" aria-label="Slide 2">
+          <article class="slide" data-slide-index="1" data-kind="content">
             <div class="slide__content">
               <article class="slide-card">
                 <div class="slide-card__content">
@@ -3023,7 +3023,7 @@ input:focus-visible {
           <header class="one-page-slide-card__header">
             <p class="one-page-slide-card__eyebrow">Slide 3</p>
           </header>
-          <article class="slide" data-slide-index="2" data-kind="content" aria-label="Slide 3">
+          <article class="slide" data-slide-index="2" data-kind="content">
             <div class="slide__content">
               <article class="slide-card">
                 <div class="slide-card__content">
@@ -3038,7 +3038,7 @@ input:focus-visible {
           <header class="one-page-slide-card__header">
             <p class="one-page-slide-card__eyebrow">Slide 4</p>
           </header>
-          <article class="slide" data-slide-index="3" data-kind="content" aria-label="Slide 4">
+          <article class="slide" data-slide-index="3" data-kind="content">
             <div class="slide__content">
               <article class="slide-card">
                 <div class="slide-card__content">
@@ -3053,7 +3053,7 @@ input:focus-visible {
           <header class="one-page-slide-card__header">
             <p class="one-page-slide-card__eyebrow">Slide 5</p>
           </header>
-          <article class="slide" data-slide-index="4" data-kind="content" aria-label="Slide 5">
+          <article class="slide" data-slide-index="4" data-kind="content">
             <div class="slide__content">
               <article class="slide-card">
                 <div class="slide-card__content">
@@ -3068,7 +3068,7 @@ input:focus-visible {
           <header class="one-page-slide-card__header">
             <p class="one-page-slide-card__eyebrow">Slide 6</p>
           </header>
-          <article class="slide" data-slide-index="5" data-kind="content" aria-label="Slide 6">
+          <article class="slide" data-slide-index="5" data-kind="content">
             <div class="slide__content">
               <article class="slide-card">
                 <div class="slide-card__content">
@@ -3083,7 +3083,7 @@ input:focus-visible {
           <header class="one-page-slide-card__header">
             <p class="one-page-slide-card__eyebrow">Slide 7</p>
           </header>
-          <article class="slide" data-slide-index="6" data-kind="closing" aria-label="Slide 7">
+          <article class="slide" data-slide-index="6" data-kind="closing">
             <div class="slide__content">
               <article class="slide-card slide-card--title">
                 <div class="slide-card__content">
@@ -3096,10 +3096,10 @@ input:focus-visible {
           </header>
           <dl class="title-slide__meta"><div><dt>Website</dt><dd><a href="https://ox.ca">ox.ca</a></dd></div><div><dt>Social</dt><dd><ul class="title-slide__speakers"><li>Bluesky @ox.ca</li></ul></dd></div><div><dt>Slides</dt><dd><a href="https://ox.ca/p/8">ox.ca/p/8</a></dd></div></dl>
         </div>
-        <aside class="title-slide__qr">
+        <div class="title-slide__qr">
                 <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAADcAQMAAAAhlF3CAAAABlBMVEX///8AAABVwtN+AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABFUlEQVRYhe2YuxGEMAxExRAQugRKoTQojVJcAqEDBp1k2ebPcfGtgmPkxyU7Xq8M0VP1nGqQhr38dHnFA0boo1AVD24W2CzUTaYdYIaNKDUJpJqJIqxkZQb8Da7aAt7KxxwI8ASLP5mp5TvzAl7DEgBl912lwx/DTckJ1ga6KcBLaNpGv+ruCxWPbpE9qWkAqFAsKQ/tFapRS3lAg4FSRGqvaSCnmP0F8CvsNTJVW5LjTdd4JMtPQIOppJ9qXmcwn+5EgBuR3M6fM+Ab2KfG/Gm18SfgZkq1IUIj0l4BfAXLLZJzAHAeXwH3MPlVj7ehPcoHGGG8KMa8bOeTfICXMPvTlUBYxw/AUwAE/dp8uCMB3sOn+gD+WpGRtzIVsgAAAABJRU5ErkJggg==" alt="QR code linking to the published presentation" />
                 <p>Scan to view the published slides.</p>
-              </aside>
+              </div>
       </div>
     
                 </div>
@@ -3136,7 +3136,7 @@ input:focus-visible {
       }
 
       function saveHtmlDocument() {
-        const html = "<!doctype html>\n" + document.documentElement.outerHTML;
+        const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
         const blob = new Blob([html], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");

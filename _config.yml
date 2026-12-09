@@ -8,24 +8,59 @@ gist:
 kramdown:
   math_engine: mathjax
   syntax_highlighter: rouge
-title: Mike Gifford
 
-logo: /media/Open_UK_SOOC250460.jpg
-# logo: /media/Mike_Gifford_OpenUK_vsmall.webp
-description: Accessibility & Open Web advocate. W3C Expert. CivicActions Lead.
+title: Mike Gifford
+tagline: Accessibility, open standards, and a sustainable web
+description: >-
+  Mike Gifford leads open standards and accessibility at CivicActions.
+  Drupal Core Accessibility Maintainer and W3C Invited Expert working
+  on a sustainable web.
 author: Mike Gifford
+lang: en-CA
+url: https://ox.ca
+
+# Social preview image (absolute paths are resolved by the head include)
+image:
+  path: /media/mike-gifford-social.png
+  width: 1200
+  height: 630
+  alt: "Mike Gifford: accessibility, open standards, and a sustainable web"
+
+# Portrait used in the header
+portrait: /media/mike-gifford-720.jpg
+
 twitter_username: mgifford
 github_username: mgifford
 linkedin_username: mgifford
 show_downloads: false
 theme: jekyll-theme-minimal
-url: https://ox.ca
+
+social:
+  name: Mike Gifford
+  links:
+    - https://github.com/mgifford
+    - https://www.linkedin.com/in/mgifford/
+    - https://mastodon.social/@mgifford
+    - https://bsky.app/profile/ox.ca
+    - https://www.drupal.org/u/mgifford
+    - https://en.wikipedia.org/wiki/User:Mgifford
+    - https://www.flickr.com/photos/mgifford/
+    - https://civicactions.com/team/mike-gifford
+
+twitter:
+  username: mgifford
+  card: summary_large_image
+
 include:
   - ".well-known"
   - robots.txt.liquid
   - carbon.txt
+
 plugins:
   - jekyll-sitemap
+whitelist:
+  - jekyll-sitemap
+
 exclude:
   - AGENTS.md
   - vendor
@@ -36,9 +71,32 @@ exclude:
   - package-lock.json
   - README.md
   - LICENSE
-site.lang: en-ca
+  - fixing
+  - presentations/whisper.cpp
+  - presentations/AGENTS.md
+  - presentations/README.md
+  - presentations/README-whisper.md
+  - presentations/whisper-demo-slides.html
+  - presentations/Open-source-a11y-tools/deck.md
+  - presentations/drupal-camp-ottawa/deck.md
+  - presentations/AI-Augmented-Accessibility/deck.md
+  - presentations/Accessible-Digital-Commons/deck.md
+  - presentations/FWD50-Independence/deck.md
+  - presentations/unosw-2026/Open-Source-and-Accessibility_22Jun2026_deck.md
+  - presentations/unosw-2026/Scaling-Accessibility-Through-Open-Source_26Jun2026-deck.md
+  - presentations/unosw-2026/Scaling-SDGs-through-Local-Open-Source-Procurement_26Jun2026-deck.md
+  - assets/fonts/README.md
+  - media/sdg/README.md
+  - ".well-known/avatar_img/README.md"
+
+# Only explicitly marked pages belong in sitemap.xml. This keeps redirects,
+# demos, README indexes and development documentation out of the index.
+defaults:
+  - scope:
+      path: ""
+    values:
+      sitemap: false
 
 # Dart Sass configuration to reduce deprecation noise from dependencies
 sass:
   quiet_deps: true
-

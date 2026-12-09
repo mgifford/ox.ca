@@ -1,0 +1,59 @@
+{% assign p = site.data.profile %}
+{% assign schema_description = page.description | default: site.description | strip_html | normalize_whitespace %}
+<script type="application/ld+json">
+{% if page.url == "/" %}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": {{ p.name | jsonify }},
+      "givenName": {{ p.givenName | jsonify }},
+      "familyName": {{ p.familyName | jsonify }},
+      "url": {{ p.url | jsonify }},
+      "image": {{ '/media/mike-gifford-720.jpg' | absolute_url | jsonify }},
+      "description": {{ p.description | strip_html | normalize_whitespace | jsonify }},
+      "jobTitle": {{ p.jobTitle | jsonify }},
+      "email": {{ p.email | jsonify }},
+      "worksFor": {
+        "@type": "Organization",
+        "name": {{ p.worksFor.name | jsonify }},
+        "url": {{ p.worksFor.url | jsonify }}
+      },
+      "knowsAbout": [{% for topic in p.knowsAbout %}{{ topic | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "sameAs": [{% for link in p.sameAs %}{{ link | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": {{ site.url | append: '/' | jsonify }},
+      "name": {{ site.title | jsonify }},
+      "inLanguage": "en-CA",
+      "publisher": { "@id": "{{ site.url }}/#person" }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "{{ site.url }}/#profile",
+      "url": {{ site.url | append: '/' | jsonify }},
+      "name": {{ p.name | jsonify }},
+      "inLanguage": "en-CA",
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "mainEntity": { "@id": "{{ site.url }}/#person" }
+    }
+  ]
+}
+{% else %}
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "{{ canonical_url | default: page.url | absolute_url }}#webpage",
+  "url": "{{ canonical_url | default: page.url | absolute_url }}",
+  "name": {{ page.title | default: site.title | jsonify }},
+  "description": {{ schema_description | jsonify }},
+  "isPartOf": { "@id": "{{ site.url }}/#website" },
+  "inLanguage": "en-CA",
+  "author": { "@id": "{{ site.url }}/#person" }
+}
+{% endif %}
+</script>

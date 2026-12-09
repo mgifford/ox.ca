@@ -7,7 +7,7 @@
     font-family: 'Sen-Regular';
     src: url('/assets/fonts/Sen-Regular.woff2') format('woff2');
     font-weight: 800;
-    font-style: bold;
+    font-style: normal;
     font-display: swap;
 }
 
@@ -153,6 +153,8 @@ header {
   gap: 1rem;
   align-items: flex-start;
   position: relative;
+  width: auto;
+  float: none;
   padding-right: 3rem;
 }
 
@@ -317,5 +319,130 @@ a:focus-visible,
 @media (max-width: 37.5em) {
   .two-col-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 2px solid var(--color-link);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Site title and primary navigation */
+.site-title {
+  margin: 0 0 0.35rem;
+  font-family: "Sen-Regular", "Arial Black", Gadget, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.site-title a {
+  color: var(--color-text);
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.site-nav a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.site-nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+/* Make links in body text identifiable without relying on colour alone */
+p a,
+li a,
+dd a,
+td a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Avoid layout shift on hover */
+a:hover,
+a:focus {
+  color: var(--color-link-hover);
+  font-weight: inherit;
+}
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+}
+
+/* Keep headings readable in both colour modes; the theme sets a fixed dark
+   colour on headings that does not follow the custom properties. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-text);
+}
+
+
+/* The minimal theme floats and fixes the header and footer. The site now uses
+   a single-column flow, so return both to normal document flow. */
+footer {
+  position: static;
+  width: auto;
+  float: none;
+  bottom: auto;
+  margin-top: 2rem;
+  clear: both;
+}
+
+main {
+  clear: both;
+}
+
+/* Key facts list on the home page */
+.key-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 1rem 0 1.75rem;
+}
+
+.key-facts dt {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.key-facts dd {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .key-facts {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .key-facts dd {
+    margin-bottom: 0.75rem;
   }
 }

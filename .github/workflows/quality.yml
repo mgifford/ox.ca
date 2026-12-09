@@ -31,6 +31,19 @@ jobs:
       - name: Build site
         run: bundle exec jekyll build
 
+      - name: SEO/AEO checks
+        run: node scripts/check-seo.mjs
+
+      - name: HTML validation (core pages)
+        run: |
+          npx --yes html-validate -c .htmlvalidate.json \
+            _site/index.html \
+            _site/accessibility/index.html \
+            _site/presentations/index.html \
+            _site/404.html \
+            "_site/presentations/**/*.html" \
+            "_site/p/**/*.html"
+
       - name: HTML validation (presentations + built site)
         run: |
           set +e
@@ -99,7 +112,7 @@ jobs:
       - name: Link check (lychee)
         uses: lycheeverse/lychee-action@v2.0.2
         with:
-          args: --verbose --no-progress --config .lychee.toml "_site/**/*.html"
+          args: --verbose --no-progress --config .lychee.toml --root-dir _site "_site/**/*.html"
           fail: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

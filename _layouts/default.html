@@ -1,17 +1,11 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+<html lang="{{ page.lang | default: site.lang | default: 'en-CA' }}">
   <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta name="description" content="{{ site.description }}">
-    <meta property="og:title" content="Mike Gifford">
-    <meta property="og:description" content="{{ site.description }}">
-    <meta property="og:image" content="{{ site.logo | relative_url }}">
-    <meta name="twitter:card" content="summary_large_image">
+    {% include head.html %}
 
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <script>
       (function () {
         var saved = localStorage.getItem('theme');
@@ -19,22 +13,28 @@
         document.documentElement.setAttribute('data-theme', mode);
       }());
     </script>
-    
-    <link rel="preload" href="/assets/fonts/Sen-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
-{% seo %}
-  <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}" fetchpriority="high">
-    
-    <!-- Removed deprecated IE conditional comment and html5shiv include -->
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision | default: 'dev' }}">
+
     {% include head-custom.html %}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <div class="wrapper">
       <header>
         <div class="header-info">
-          <h1><a href="{{ "/" | absolute_url }}">{{ site.title | default: site.github.repository_name }}</a></h1>
-{% if site.logo %}
+          <p class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title | default: site.github.repository_name }}</a></p>
+
+          <nav class="site-nav" aria-label="Main">
+            <ul>
+              <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a></li>
+              <li><a href="{{ '/presentations/' | relative_url }}"{% if page.url == '/presentations/' %} aria-current="page"{% endif %}>Talks</a></li>
+              <li><a href="https://mgifford.github.io/">Projects</a></li>
+              <li><a href="{{ '/accessibility/' | relative_url }}"{% if page.url == '/accessibility/' %} aria-current="page"{% endif %}>Accessibility</a></li>
+            </ul>
+          </nav>
+
+{% if site.portrait %}
           <p class="photo-credit">Photos were taken at the <a href="https://stateofopencon.com/">State of Open Con 25</a>. </p>
           <p class="photo-credit">I am wearing a CivicActions jacket and T-Shirt.</p>
           <p class="photo-credit">Photographer: <a href="https://www.linkedin.com/in/tiana-lea-6778b3145/">Tiana Lea</a>.</p>
@@ -46,9 +46,21 @@
             <p class="view"><a href="{{ site.github.owner_url }}">View My GitHub Profile</a></p>
           {% endif %}
         </div>
-{% if site.logo %}
+{% if site.portrait %}
         <figure>
-          <a href="/media/Open_UK_SOOC250460.jpg"><img src="{{site.logo | relative_url}}" alt="Mike Gifford wearing a CivicActions jacket and T-Shirt" fetchpriority="high" /></a>
+          <a href="/media/Open_UK_SOOC250460.jpg">
+            <picture>
+              <source type="image/webp"
+                      srcset="{{ '/media/mike-gifford-480.webp' | relative_url }} 480w,
+                              {{ '/media/mike-gifford-720.webp' | relative_url }} 720w,
+                              {{ '/media/mike-gifford-960.webp' | relative_url }} 960w"
+                      sizes="240px">
+              <img src="{{ '/media/mike-gifford-480.jpg' | relative_url }}"
+                   width="240" height="360"
+                   alt="Mike Gifford wearing a CivicActions jacket and T-shirt"
+                   fetchpriority="high">
+            </picture>
+          </a>
         </figure>
 {% endif %}
       <button id="theme-toggle" type="button" aria-label="Switch to dark mode">
@@ -62,15 +74,14 @@
       </button>
       </header>
 
-      <main>
+      <main id="main">
         {{ content }}
       </main>
 
       <footer>
-        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a> &mdash; <a href="/accessibility/">Accessibility</a></small></p>
+        <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a> &mdash; <a href="{{ '/accessibility/' | relative_url }}">Accessibility</a> &mdash; <a href="https://github.com/mgifford/ox.ca">Site source</a></small></p>
       </footer>
     </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
-    <script src="{{ "/assets/js/theme-toggle.js" | relative_url }}"></script>
+    <script src="{{ '/assets/js/theme-toggle.js' | relative_url }}"></script>
   </body>
 </html>

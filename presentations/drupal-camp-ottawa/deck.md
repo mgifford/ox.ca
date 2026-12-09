@@ -523,7 +523,7 @@ Healthy ecosystems require participation.
 
 - Think of Drupal as infrastructure  
 - Look for new places for open source
-- [Resist and unsubscribe](https://www.profgalloway.com/resist-and-unsubscribe/), Scott Galloway
+- [Resist and unsubscribe](https://www.resistandunsubscribe.com/), Scott Galloway
 - Talking to your representatives
 - [Public Money, Public Code](https://mgifford.github.io/DigitalPolicies/domains/open-source-in-government/full-model/)
 

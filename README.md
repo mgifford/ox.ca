@@ -40,6 +40,7 @@ Then open localhost:4000 in your browser once the server starts (local dev only;
 - Uses `jekyll-theme-minimal` as the base
 - Supports dark mode via system preference
 - Customizations live in `style.scss` and `_config.yml`
+- After `bundle exec jekyll build`, run `npm run qa:seo` to check titles, descriptions, canonicals, JSON-LD, and the sitemap
 
 ---
 

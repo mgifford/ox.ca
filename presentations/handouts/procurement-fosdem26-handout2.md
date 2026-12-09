@@ -1,3 +1,9 @@
+---
+layout: null
+title: "Procurement Handout: RFP Clauses and Checklist"
+description: Extended RFP clause examples and an evaluation checklist for accessible, open procurement.
+---
+
 # Procurement Handout: RFP Clauses & Checklist
 
 This handout contains extended RFP clause examples and an evaluation checklist that procurement teams can copy into tenders.

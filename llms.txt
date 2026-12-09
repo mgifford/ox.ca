@@ -1,0 +1,39 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- assign p = site.data.profile -%}
+# {{ p.name }}
+
+> {{ p.description | strip_html | normalize_whitespace }}
+
+## Canonical pages
+
+- [Mike Gifford](https://ox.ca/): biography, current roles, selected work, and contact.
+- [Talks and presentations](https://ox.ca/presentations/): slide decks and one-page summaries with event details.
+- [Accessibility statement](https://ox.ca/accessibility/): WCAG 2.2 AA target, features, and known limitations.
+- [Project Atlas](https://mgifford.github.io/): catalogue of open-source projects and recent activity.
+- [CivicActions profile](https://civicactions.com/team/mike-gifford): current role.
+
+## Selected talks
+
+- [We Need to Support Authors Better to Deliver Accessible Content](https://ox.ca/presentations/atag-fosdem26.html): FOSDEM 2026.
+- [Procurement Is the Biggest Form of Fundraising for FLOSS](https://ox.ca/presentations/procurement-fosdem26.html): FOSDEM 2026.
+- [Code as Constitution](https://ox.ca/presentations/drupal-camp-ottawa/Code-as-Constitution.html): DrupalCamp Ottawa 2026.
+- [Scaling Accessibility Through Open Source](https://ox.ca/presentations/unosw-2026/Scaling-Accessibility-Through-Open-Source_26Jun2026.html): UN Open Source Week 2026.
+
+## Contact
+
+- Email: {{ p.email }}
+- LinkedIn: https://www.linkedin.com/in/mgifford/
+- Mastodon: https://mastodon.social/@mgifford
+- Bluesky: https://bsky.app/profile/ox.ca
+- GitHub: https://github.com/mgifford
+- Drupal: https://www.drupal.org/u/mgifford
+
+## Notes
+
+- Last updated: 2026-12-08
+- This file is a discovery aid, not a substitute for the linked pages.
+- No claim is made about search ranking or AI citation.

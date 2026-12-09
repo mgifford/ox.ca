@@ -16,7 +16,7 @@ closingTitle: Questions?
 closingPrompt: Thanks for following along. Here is how to keep the conversation going.
 contactUrl: https://ox.ca
 socialLinks: Mastodon.social: @mgifford Bluesky @ox.ca
-presentationUrl: https://ox.ca/p/12
+presentationUrl: /p/12
 conferenceURL: https://luma.com/an8uq8do?tk=FArMBa
 
 Note:
@@ -111,7 +111,7 @@ Note:
 
 
 ::iframe title:LocalGov Drupal Vital Core Scans
-https://mgifford.github.io/vital-core-lgd/
+https://mgifford.github.io/vital-core/
 ::
 
 Note:

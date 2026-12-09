@@ -1,12 +1,61 @@
+---
+layout: null
+title: Talks and presentations
+description: Slide decks and one-page summaries by Mike Gifford on accessibility, open source, procurement, and digital sovereignty, with event details and source links.
+permalink: /presentations/
+sitemap: true
+last_modified_at: 2026-12-08
+---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Presentations by Mike Gifford</title>
+  <title>Talks and presentations | Mike Gifford</title>
+  <meta name="description" content="Slide decks and one-page summaries by Mike Gifford on accessibility, open source, procurement, and digital sovereignty, with event details and source links.">
+  <link rel="canonical" href="https://ox.ca/presentations/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Talks and presentations | Mike Gifford">
+  <meta property="og:description" content="Slide decks and one-page summaries on accessibility, open source, procurement, and digital sovereignty.">
+  <meta property="og:url" content="https://ox.ca/presentations/">
+  <meta property="og:image" content="https://ox.ca/media/mike-gifford-social.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Mike Gifford: accessibility, open standards, and a sustainable web">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@mgifford">
+  <meta name="twitter:image" content="https://ox.ca/media/mike-gifford-social.png">
+  <meta name="twitter:image:alt" content="Mike Gifford: accessibility, open standards, and a sustainable web">
+  <meta name="twitter:creator" content="@mgifford">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1f2f" media="(prefers-color-scheme: dark)">
+  <meta name="author" content="Mike Gifford">
+  <meta property="og:site_name" content="Mike Gifford">
+  <meta property="og:locale" content="en_CA">
+  <meta name="twitter:title" content="Talks and presentations | Mike Gifford">
+  <meta name="twitter:description" content="Slide decks and one-page summaries on accessibility, open source, procurement, and digital sovereignty.">
+  <link rel="alternate" type="application/ld+json" href="/profile.jsonld">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://ox.ca/presentations/#collection",
+    "name": "Talks and presentations",
+    "url": "https://ox.ca/presentations/",
+    "description": "Slide decks and one-page summaries by Mike Gifford on accessibility, open source, procurement, and digital sovereignty.",
+    "isPartOf": { "@id": "https://ox.ca/#website" },
+    "maintainer": { "@id": "https://ox.ca/#person" },
+    "inLanguage": "en-CA"
+  }
+  </script>
   <style>
    :root, body.lightmode {
-    color-scheme: only light dark;
+    color-scheme: light dark;
     --bg: #f6f7f9;
     --fg: #0f1f2f;
     --card: #ffffff;
@@ -45,40 +94,138 @@
    h1 {margin: 0; font-size: clamp(1.8rem, 2vw + 1rem, 2.3rem); letter-spacing: -0.01em;}
    p.lead {margin: 0; color: var(--muted); max-width: 720px;}
    .eyebrow {font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700;}
+   .eyebrow a {color: inherit;}
 
    main {max-width: 1080px; margin: 0 auto; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: stretch;}
    .card {background: var(--card); border-radius: 14px; padding: 1.15rem 1.2rem 1.1rem; box-shadow: 0 14px 40px rgba(0,0,0,0.08);
      border: 1px solid var(--stroke); display: grid; gap: 0.5rem; min-height: 200px;
      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;}
-   .card:hover {transform: translateY(-3px); box-shadow: 0 18px 48px rgba(0,0,0,0.12); border-color: rgba(11,111,164,0.35);} 
-   .card a {color: var(--accent); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem;}
+   .card:hover {transform: translateY(-3px); box-shadow: 0 18px 48px rgba(0,0,0,0.12); border-color: rgba(11,111,164,0.35);}
+   .card h2 {margin: 0; font-size: 1.05rem; line-height: 1.35;}
+   .card a {color: var(--accent); text-decoration: underline; text-underline-offset: 0.15em; font-weight: 700;}
    .card a:focus-visible {outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 10px;}
    .meta {color: var(--muted); font-size: 0.97rem; margin: 0;}
-   .tag {display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(11,111,164,0.12); color: var(--accent); font-size: 0.85rem; font-weight: 700;}
-   .tag svg {width: 0.95rem; height: 0.95rem;}
+   .tag {display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(11,111,164,0.12); color: var(--accent); font-size: 0.85rem; font-weight: 700; width: fit-content;}
+   .visually-hidden {position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;}
 
    footer {max-width: 1080px; margin: 2rem auto 0; color: var(--muted); font-size: 0.95rem;}
+   footer p {margin: 0.4rem 0;}
 
-   .theme-switcher {position: absolute; top: -0.35rem; right: 0; display: inline-flex; gap: 0.4rem; background: var(--card); padding: 0.3rem 0.4rem; border-radius: 999px; box-shadow: 0 10px 22px rgba(0,0,0,0.12); border: 1px solid var(--stroke);} 
+   .skip-link {position: absolute; left: -9999px; top: 0; z-index: 100; padding: 0.75rem 1rem; background: var(--card); color: var(--fg); border: 2px solid var(--accent);}
+   .skip-link:focus {left: 1rem; top: 1rem;}
+
+   .theme-switcher {position: absolute; top: -0.35rem; right: 0; display: inline-flex; gap: 0.4rem; background: var(--card); padding: 0.3rem 0.4rem; border-radius: 999px; box-shadow: 0 10px 22px rgba(0,0,0,0.12); border: 1px solid var(--stroke);}
    .theme-switcher button {border: 1px solid transparent; background: none; color: var(--fg); font: inherit; padding: 0.4rem 0.7rem; border-radius: 999px; cursor: pointer;}
    .theme-switcher button:focus-visible {outline: 2px solid var(--accent); outline-offset: 2px;}
    .theme-switcher button[aria-pressed="true"] {border-color: var(--accent); color: var(--accent); font-weight: 700;}
+
+   @media (max-width: 600px) {
+    .theme-switcher {position: static; justify-self: start;}
+   }
   </style>
  </head>
  <body>
+  <a class="skip-link" href="#deck-list">Skip to main content</a>
   <header>
-   <div class="eyebrow">Open, accessible, upstream-first</div>
-   <h1>Presentations</h1>
-   <p class="lead">CivicActions-aligned slide decks (CC BY-SA 4.0). Launch a deck to enter slide mode and share widely.</p>
+   <div class="eyebrow"><a href="/">Mike Gifford</a> · Open, accessible, upstream-first</div>
+   <h1>Talks and presentations</h1>
+   <p class="lead">Slide decks and one-page summaries on accessibility, open source, procurement, and digital sovereignty. Content is licensed CC BY-SA 4.0.</p>
     <div class="theme-switcher" role="group" aria-label="Theme preference">
      <button type="button" data-theme="system" aria-pressed="true">System</button>
      <button type="button" data-theme="light" aria-pressed="false">Light</button>
      <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
     </div>
   </header>
-  <main id="deck-list" aria-live="polite"></main>
+  <main id="deck-list">
+   <h2 class="visually-hidden">All presentations</h2>
+
+   <article class="card">
+    <span class="tag">FOSDEM 2026</span>
+    <h2><a href="atag-fosdem26.html">We Need to Support Authors Better to Deliver Accessible Content</a></h2>
+    <p class="meta">FOSDEM 2026 · Brussels</p>
+    <p class="meta">How ATAG Part B, local small language models, and WCAG-EM automation can support authors.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">Drupal4Gov EU</span>
+    <h2><a href="EAA-drupal4gov-eu26.html">The WAD, the EAA &amp; Drupal — Now What?</a></h2>
+    <p class="meta">Drupal4Gov EU · 29 January 2026</p>
+    <p class="meta">European Accessibility Act readiness for Drupal and government teams.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">FOSDEM 2026</span>
+    <h2><a href="procurement-fosdem26.html">Procurement Is the Biggest Form of Fundraising for FLOSS</a></h2>
+    <p class="meta">FOSDEM 2026 · Brussels</p>
+    <p class="meta">Shift procurement from a charity mindset to infrastructure investment.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">FOSDEM 2026</span>
+    <h2><a href="a11y-sovereignty-fosdem26.html">Accessible Sovereignty: Four Freedoms Require Inclusion</a></h2>
+    <p class="meta">FOSDEM 2026 · Brussels</p>
+    <p class="meta">Digital sovereignty through accessibility, with the Four Freedoms mapped to inclusion.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">DrupalCon Rotterdam 2026</span>
+    <h2><a href="AI-Augmented-Accessibility/AI-Augmented-Accessibility.html">AI-Augmented Accessibility</a></h2>
+    <p class="meta">30 September 2026 · Rotterdam</p>
+    <p class="meta">AI-assisted accessibility workflows, alt text, and remediation.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">DrupalCon Rotterdam 2026</span>
+    <h2><a href="Accessible-Digital-Commons/The-Accessible-Digital-Commons.html">The Accessible Digital Commons</a></h2>
+    <p class="meta">28 September 2026 · Rotterdam Government Summit</p>
+    <p class="meta">Public procurement, reuse, and accessibility across government services.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">LocalGov Drupal</span>
+    <h2><a href="Open-source-a11y-tools/Open-source-a11y-tools.html">Open Source Accessibility Tools</a></h2>
+    <p class="meta">5 November · LocalGov Drupal Accessibility Meetup</p>
+    <p class="meta">A tour of open-source accessibility testing and authoring tools.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">FWD50</span>
+    <h2><a href="FWD50-Independence/index.html">AI Is Rewriting the Rules. Who Controls the Outcome?</a></h2>
+    <p class="meta">26 May 2026 · FWD50 Virtual</p>
+    <p class="meta">Digital sovereignty, public AI, and procurement as industrial policy.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">DrupalCamp Ottawa</span>
+    <h2><a href="drupal-camp-ottawa/Code-as-Constitution.html">Code as Constitution: Building Public Digital Infrastructure We Can Actually Trust</a></h2>
+    <p class="meta">1 May 2026 · Ottawa</p>
+    <p class="meta">Building public digital infrastructure we can actually trust.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">UN Open Source Week</span>
+    <h2><a href="unosw-2026/Open-Source-and-Accessibility_22Jun2026.html">Open Source and Accessibility</a></h2>
+    <p class="meta">22 June 2026 · United Nations Headquarters, New York</p>
+    <p class="meta">Open-source tools and practices for accessible public services.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">UN Open Source Week</span>
+    <h2><a href="unosw-2026/Scaling-Accessibility-Through-Open-Source_26Jun2026.html">Scaling Accessibility Through Open Source</a></h2>
+    <p class="meta">26 June 2026 · United Nations Headquarters, New York</p>
+    <p class="meta">How open-source tools and culture scale accessibility.</p>
+   </article>
+
+   <article class="card">
+    <span class="tag">UN Open Source Week</span>
+    <h2><a href="unosw-2026/Scaling-SDGs-through-Local-Open-Source-Procurement_26Jun2026.html">Scaling SDGs through Local Open Source Procurement</a></h2>
+    <p class="meta">26 June 2026 · United Nations Headquarters, New York</p>
+    <p class="meta">Local procurement, open source, and the Sustainable Development Goals.</p>
+   </article>
+  </main>
   <footer>
-  <p>Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Source on GitHub: <a href="https://github.com/mgifford/ox.ca/tree/main/presentations">presentation sources</a>.</p>
+   <p>Content licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>.</p>
+   <p><a href="/">Mike Gifford</a> · <a href="/accessibility/">Accessibility</a> · <a href="https://mgifford.github.io/">Project Atlas</a> · <a href="https://github.com/mgifford/ox.ca/tree/main/presentations">Presentation sources</a></p>
   </footer>
   <script>
    const themeKey = "deck-theme";
@@ -107,49 +254,7 @@
     }
    }
 
-  initTheme();
-
-  const decks = [
-    {
-     title: "ATAG + Local AI (FOSDEM 2026)",
-     file: "atag-fosdem26.html",
-     description: "Conflict/hero/twist arc: ATAG Part B, local SLMs, WCAG-EM automation."
-    },
-    {
-     title: "EAA & Drupal4Gov (EU 2026)",
-     file: "EAA-drupal4gov-eu26.html",
-     description: "European Accessibility Act readiness with Drupal and government teams."
-    },
-    {
-     title: "Procurement Is Fundraising for FLOSS (FOSDEM 2026)",
-     file: "procurement-fosdem26.html",
-     description: "Shift procurement from charity mindset to infrastructure investment; CapEx vs OpEx; RFP hacks."
-    },
-    {
-     title: "Accessible Sovereignty: Four Freedoms Need Inclusion",
-     file: "a11y-sovereignty-fosdem26.html",
-     description: "Digital sovereignty through accessibility; forest vs machine metaphor; Four Freedoms mapped to A11y."
-    }
-   ];
-   const list = document.getElementById("deck-list");
-   decks.forEach(deck => {
-    const card = document.createElement("article");
-    card.className = "card";
-    const link = document.createElement("a");
-    link.href = deck.file;
-    link.textContent = deck.title;
-    link.setAttribute("aria-label", `${deck.title} slide deck`);
-    const meta = document.createElement("p");
-    meta.className = "meta";
-    meta.textContent = deck.description;
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l7.5 4.3v10.4L12 21.5l-7.5-4.3V6.8L12 2.5zm0 1.6L6 6.9v8.2l6 3.4 6-3.4V6.9L12 4.1zm-1.2 4.4h2.4v6.9H10.8V8.5zm0 8.1h2.4v1.8h-2.4v-1.8z"/></svg> Deck ready';
-      card.appendChild(tag);
-      card.appendChild(link);
-      card.appendChild(meta);
-    list.appendChild(card);
-   });
+   initTheme();
   </script>
  </body>
 </html>

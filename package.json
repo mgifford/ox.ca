@@ -17,6 +17,7 @@
     "scan:accessibility": "pa11y-ci --config .pa11yci.json || true",
     "check:links": "./scripts/check-links.sh || true",
     "spell:md": "git ls-files \"**/*.md\" | xargs -r npx cspell || true",
+    "qa:seo": "node scripts/check-seo.mjs",
     "qa:all": "npm run validate:html && npm run scan:accessibility && npm run check:links && npm run spell:md",
     "fetch:whisper": "./scripts/fetch-whisper-demo.sh",
     "dev:transcript": "node scripts/whisper-transcript-watch.js --src presentations/whisper-demo/transcript.txt",

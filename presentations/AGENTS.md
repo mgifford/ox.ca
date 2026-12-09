@@ -109,6 +109,7 @@ Before committing changes to presentations:
 - Check links: `npm run check:links`
 - Audit accessibility: `npm run scan:accessibility`
 - Fix any landmarks errors (ensure unique labels) and heading order.
+- Generated one-page and deck exports must use an uppercase doctype, avoid repeated landmark labels, and use `<div>` rather than `<section>`/`<aside>` for presentational columns and callouts. CI validates every built presentation page.
 
 ## Scope
 - Edit source files in `/presentations/` only; do not edit generated output in `/_site`

@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /profile.jsonld
+sitemap: false
+---
+{%- assign p = site.data.profile -%}
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ site.url }}/#person",
+  "name": {{ p.name | jsonify }},
+  "givenName": {{ p.givenName | jsonify }},
+  "familyName": {{ p.familyName | jsonify }},
+  "url": {{ p.url | jsonify }},
+  "image": {{ '/media/mike-gifford-720.jpg' | absolute_url | jsonify }},
+  "description": {{ p.description | strip_html | normalize_whitespace | jsonify }},
+  "jobTitle": {{ p.jobTitle | jsonify }},
+  "email": {{ p.email | jsonify }},
+  "worksFor": {
+    "@type": "Organization",
+    "name": {{ p.worksFor.name | jsonify }},
+    "url": {{ p.worksFor.url | jsonify }}
+  },
+  "knowsAbout": [{% for topic in p.knowsAbout %}{{ topic | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "sameAs": [{% for link in p.sameAs %}{{ link | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}

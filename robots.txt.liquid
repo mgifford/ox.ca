@@ -2,8 +2,27 @@
 layout: null
 permalink: /robots.txt
 ---
-
 User-agent: *
+Allow: /
+
+# AI search and training crawlers are welcome. The public pages are intended
+# to be discoverable and citable. See /llms.txt for a short canonical summary.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 Sitemap: {{ site.url }}/sitemap.xml
