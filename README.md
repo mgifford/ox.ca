@@ -28,6 +28,7 @@ Then open localhost:4000 in your browser once the server starts (local dev only;
 - `index.md` — Main content file
 - `_layouts/default.html` — HTML skeleton for rendering
 - `assets/css/style.scss` — Custom site styles
+- `assets/js/theme-toggle.js` — Display preference state (System, Light, Dark)
 - `media/` — Static media assets (e.g., photos)
 - `presentations/` — Slide decks and presentation tools
 - `presentations/whisper.cpp/` — Git submodule for live captioning (optional)
@@ -38,9 +39,10 @@ Then open localhost:4000 in your browser once the server starts (local dev only;
 
 - Compatible with GitHub Pages
 - Uses `jekyll-theme-minimal` as the base
-- Supports dark mode via system preference
+- Supports System, Light, and Dark display preferences, with a resettable choice saved in the browser
 - Customizations live in `style.scss` and `_config.yml`
 - After `bundle exec jekyll build`, run `npm run qa:seo` to check titles, descriptions, canonicals, JSON-LD, and the sitemap
+- Accessibility regression checks are in [AGENTS.md](AGENTS.md); the rationale and evidence are in [.github/A11Y-PERSONALIZATION-REVIEW.md](.github/A11Y-PERSONALIZATION-REVIEW.md)
 
 ---
 

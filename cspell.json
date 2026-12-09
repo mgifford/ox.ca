@@ -63,7 +63,11 @@
     "AEO",
     "canonicals",
     "sitemap",
-    "JSON-LD"
+    "JSON-LD",
+    "oxca",
+    "htmlvalidate",
+    "reflow",
+    "reflows"
   ],
   "dictionaryDefinitions": [
     {

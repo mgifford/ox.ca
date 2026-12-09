@@ -43,6 +43,13 @@ Guardrails for keeping the ox.ca landing page clear, accurate, and accessible.
 - Spelling and casing match the guidance; YAML front matter (if any) is valid.
 - Page renders cleanly on mobile and desktop; nothing breaks the minimal theme.
 
+## Accessibility regression checks
+- Build first, then validate the built core pages: `npx html-validate -c .htmlvalidate.json _site/index.html _site/accessibility/index.html _site/404.html`; run `npm run qa:seo`.
+- Test keyboard focus with Tab and Enter, not `element.focus()`; programmatic focus does not always match `:focus-visible`.
+- Check focus in light, dark, and forced-colours modes. Use an `outline` for the indicator; `box-shadow` rings disappear in forced colours.
+- The display preference control lives in `_layouts/default.html` and `assets/js/theme-toggle.js`, with the versioned `oxca.theme.v1` key. Keep System and Reset, validate stored values, and test blocked storage, malformed values, and JavaScript disabled.
+- Do not wrap setting controls in a `<form>` without a submit button; html-validate reports WCAG H32.
+
 ## Style
 - Bullets: no trailing periods unless the bullet is a full sentence; keep structure parallel and concise.
 
