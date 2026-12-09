@@ -51,6 +51,7 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           args: "--config .lychee.toml --root-dir . --exclude-path '^fixing/' --exclude-path 'whisper-demo-slides.html' --exclude 'file://.*/accessibility$' --exclude 'file://.*/procurement-fosdem26-handout2\\.html$' './**/*.md' './presentations/**/*.html' --exclude .git --exclude node_modules --exclude _site --format markdown"
+          lycheeVersion: v0.24.2
 
   spell-check:
     name: Markdown spell-check
