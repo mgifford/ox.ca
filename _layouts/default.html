@@ -8,9 +8,28 @@
 
     <script>
       (function () {
-        var saved = localStorage.getItem('theme');
-        var mode = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', mode);
+        var key = 'oxca.theme.v1';
+        var legacyKey = 'theme';
+        var theme = 'system';
+        try {
+          var saved = localStorage.getItem(key);
+          if (saved !== 'light' && saved !== 'dark' && saved !== 'system') {
+            var legacy = localStorage.getItem(legacyKey);
+            if (legacy === 'light' || legacy === 'dark') {
+              saved = legacy;
+              try {
+                localStorage.setItem(key, legacy);
+                localStorage.removeItem(legacyKey);
+              } catch (error) {}
+            }
+          }
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          }
+        } catch (error) {}
+        if (theme !== 'system') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
       }());
     </script>
 
@@ -33,6 +52,21 @@
               <li><a href="{{ '/accessibility/' | relative_url }}"{% if page.url == '/accessibility/' %} aria-current="page"{% endif %}>Accessibility</a></li>
             </ul>
           </nav>
+
+          <details class="display-preferences" id="display-preferences" hidden>
+            <summary>Display preferences</summary>
+            <div class="preference-controls" id="display-preferences-controls">
+              <p class="preference-note">Changes are saved in this browser on this device.</p>
+              <fieldset>
+                <legend>Colour theme</legend>
+                <label><input type="radio" name="theme" value="system" checked> System</label>
+                <label><input type="radio" name="theme" value="light"> Light</label>
+                <label><input type="radio" name="theme" value="dark"> Dark</label>
+              </fieldset>
+              <button type="button" id="reset-display-preferences">Reset to defaults</button>
+              <p id="display-preferences-status" role="status"></p>
+            </div>
+          </details>
 
 {% if site.portrait %}
           <p class="photo-credit">Photos were taken at the <a href="https://stateofopencon.com/">State of Open Con 25</a>. </p>
@@ -63,15 +97,6 @@
           </a>
         </figure>
 {% endif %}
-      <button id="theme-toggle" type="button" aria-label="Switch to dark mode">
-        <svg aria-hidden="true" class="theme-icon sun-icon" viewBox="0 0 24 24" width="20" height="20" focusable="false">
-          <circle cx="12" cy="12" r="5" fill="currentColor"/>
-          <path fill="currentColor" d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <svg aria-hidden="true" class="theme-icon moon-icon" viewBox="0 0 24 24" width="20" height="20" focusable="false">
-          <path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
       </header>
 
       <main id="main">
