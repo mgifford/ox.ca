@@ -7,7 +7,7 @@ description: >-
   Drupal Core Accessibility Maintainer and W3C Invited Expert working
   on a sustainable web.
 sitemap: true
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-09
 ---
 
 # Mike Gifford
@@ -66,4 +66,4 @@ I'm Mike Gifford. I help governments and open-source teams build accessible, sus
 
 ## About this site
 
-[Accessibility statement](/accessibility/) · [Source on GitHub](https://github.com/mgifford/ox.ca) · Last updated: 2026-12-08
+[Accessibility statement](/accessibility/) · [Source on GitHub](https://github.com/mgifford/ox.ca) · Last updated: 2026-12-09
