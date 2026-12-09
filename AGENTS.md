@@ -7,6 +7,12 @@ Guardrails for keeping the ox.ca landing page clear, accurate, and accessible.
 - Keep paths stable; use redirects for convenience rather than moving content.
 - When updating presentations, edit source files in /presentations/ only; never edit generated output in /_site/.
 
+## Git workflow
+- Use a branch and pull request for every change, including documentation, configuration, and repository maintenance. Do not push directly to `main` unless the maintainer explicitly asks.
+- Open the PR with a short summary and the verification you ran, then leave it open for review. Do not merge your own PR.
+- Keep pull requests focused; separate unrelated documentation and code changes.
+- After the maintainer merges, delete the merged branch.
+
 ## Voice and intent
 - Write in the first person, welcoming, and purpose-driven; keep paragraphs concise.
 - Highlight accessibility, sustainability, and open-source values; avoid salesy language.
