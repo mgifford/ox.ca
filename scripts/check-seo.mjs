@@ -54,6 +54,72 @@ function urlToFile(url) {
   return file;
 }
 
+function asArray(value) {
+  if (value === undefined || value === null) return [];
+  return Array.isArray(value) ? value : [value];
+}
+
+function findJsonLdNodes(value, predicate, found = []) {
+  if (Array.isArray(value)) {
+    for (const item of value) findJsonLdNodes(item, predicate, found);
+  } else if (value && typeof value === 'object') {
+    if (predicate(value)) found.push(value);
+    for (const child of Object.values(value)) findJsonLdNodes(child, predicate, found);
+  }
+  return found;
+}
+
+function checkEvents(parsed, label) {
+  const events = findJsonLdNodes(
+    parsed,
+    (node) => node['@type'] === 'Event' || (Array.isArray(node['@type']) && node['@type'].includes('Event')),
+  );
+
+  for (const event of events) {
+    const name = typeof event.name === 'string' ? event.name : '(unnamed Event)';
+    const prefix = `${label}: Event "${name}"`;
+
+    // These are required for Event rich results.
+    for (const field of ['name', 'startDate', 'location']) {
+      if (!event[field]) fail(`${prefix} is missing required field "${field}"`);
+    }
+
+    for (const location of asArray(event.location)) {
+      if (location['@type'] === 'VirtualLocation') {
+        if (!location.url) fail(`${prefix} VirtualLocation is missing "url"`);
+        if (!['https://schema.org/OnlineEventAttendanceMode', 'https://schema.org/MixedEventAttendanceMode'].includes(event.eventAttendanceMode)) {
+          fail(`${prefix} VirtualLocation needs an online or mixed attendance mode`);
+        }
+      } else {
+        if (!location.address) fail(`${prefix} location is missing "address"`);
+        if (event.eventAttendanceMode === 'https://schema.org/OnlineEventAttendanceMode') {
+          fail(`${prefix} is marked online but its location is not a VirtualLocation`);
+        }
+      }
+    }
+
+    // Search Console treats these as non-critical suggestions, but keeping
+    // them complete avoids new Events report warnings after publishing.
+    for (const field of ['description', 'endDate', 'eventStatus', 'image', 'organizer', 'performer', 'offers']) {
+      if (!event[field]) warn(`${prefix} is missing recommended field "${field}"`);
+    }
+
+    if (event.eventStatus && !/^https:\/\/schema\.org\/Event[A-Za-z]+$/.test(event.eventStatus)) {
+      fail(`${prefix} has an invalid eventStatus: ${event.eventStatus}`);
+    }
+
+    for (const holder of [...asArray(event.organizer), ...asArray(event.performer)]) {
+      if (!holder.name) warn(`${prefix} has an organizer or performer without a name`);
+    }
+
+    for (const offer of asArray(event.offers)) {
+      for (const field of ['price', 'priceCurrency', 'availability']) {
+        if (offer[field] === undefined) warn(`${prefix} offer is missing "${field}"`);
+      }
+    }
+  }
+}
+
 function checkPage(file, { requireDescription = true, requireOneH1 = true } = {}) {
   if (!existsSync(file)) {
     fail(`${rel(file)}: missing`);
@@ -111,11 +177,14 @@ function checkPage(file, { requireDescription = true, requireOneH1 = true } = {}
   const jsonLd = [...head.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (jsonLd.length === 0) fail(`${label}: no JSON-LD`);
   for (const [, body] of jsonLd) {
+    let parsed;
     try {
-      JSON.parse(body);
+      parsed = JSON.parse(body);
     } catch (error) {
       fail(`${label}: invalid JSON-LD (${error.message})`);
+      continue;
     }
+    checkEvents(parsed, label);
   }
 
   if (html.includes('layout: null')) fail(`${label}: leaked "layout: null" text`);
