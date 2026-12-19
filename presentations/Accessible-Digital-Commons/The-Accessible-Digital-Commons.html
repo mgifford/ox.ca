@@ -1,7 +1,7 @@
 ---
 layout: null
 sitemap: true
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-19
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="default">
@@ -3340,10 +3340,51 @@ input:focus-visible {
     "@type": "Event",
     "name": "DrupalCon Rotterdam 2026 Government Summit",
     "startDate": "2026-09-28",
+    "endDate": "2026-09-28",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "description": "A talk on public procurement, reuse, and accessibility across government digital services.",
+    "image": "https://ox.ca/media/mike-gifford-social.png",
     "location": {
       "@type": "Place",
-      "name": "Goudriaan Room I&II, Rotterdam"
-    }
+      "name": "Goudriaan Room I&II, Postillion Hotel & Convention Centre WTC Rotterdam",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Beursplein 37",
+        "addressLocality": "Rotterdam",
+        "postalCode": "3011 JS",
+        "addressCountry": "NL"
+      }
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "Drupal Association",
+      "url": "https://www.drupal.org/association"
+    },
+    "performer": {
+      "@type": "Person",
+      "@id": "https://ox.ca/#person",
+      "name": "Mike Gifford",
+      "url": "https://ox.ca/"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Government Summit add-on ticket",
+        "url": "https://events.drupal.org/rotterdam2026/summits",
+        "price": 180,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Government Summit stand-alone ticket",
+        "url": "https://events.drupal.org/rotterdam2026/summits",
+        "price": 250,
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
   }
 }
   </script>

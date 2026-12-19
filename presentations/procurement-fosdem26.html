@@ -1,7 +1,7 @@
 ---
 layout: null
 sitemap: true
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-19
 ---
 <!DOCTYPE html>
 
@@ -72,9 +72,40 @@ window.SeededSVG = {
     "@type": "Event",
     "name": "FOSDEM 2026",
     "startDate": "2026-01-31",
+    "endDate": "2026-01-31",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "description": "A FOSDEM 2026 talk on why public procurement is the biggest form of fundraising for free and open-source software.",
+    "image": "https://ox.ca/media/mike-gifford-social.png",
     "location": {
       "@type": "Place",
-      "name": "Brussels, Belgium"
+      "name": "ULB Campus Solbosch",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Avenue Franklin Roosevelt 50",
+        "addressLocality": "Brussels",
+        "postalCode": "1050",
+        "addressCountry": "BE"
+      }
+    },
+    "organizer": {
+      "@type": "Organization",
+      "name": "FOSDEM",
+      "url": "https://fosdem.org/"
+    },
+    "performer": {
+      "@type": "Person",
+      "@id": "https://ox.ca/#person",
+      "name": "Mike Gifford",
+      "url": "https://ox.ca/"
+    },
+    "offers": {
+      "@type": "Offer",
+      "name": "Free FOSDEM 2026 attendance",
+      "url": "https://fosdem.org/2026/",
+      "price": 0,
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock"
     }
   }
 }
