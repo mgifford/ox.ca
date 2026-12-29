@@ -46,7 +46,7 @@ Accessibility is a subset of quality. This site targets [WCAG 2.2 Level AA](http
 
 This site is checked on every push with:
 
-- [pa11y-ci](https://github.com/pa11y/pa11y-ci) — automated WCAG 2.1 AA checks, with WCAG 2.2 AA as the manual target
+- [axe-core](https://github.com/dequelabs/axe-core) — automated checks for WCAG 2.2 A and AA rules in light and dark mode, on the main pages and four presentation decks. New failures stop the check; automated rules cover only part of WCAG
 - [html-validate](https://html-validate.org/) — structural HTML validation
 - [Lychee](https://github.com/lycheeverse/lychee) — broken link detection
 - [cspell](https://cspell.org/) — spelling
@@ -68,4 +68,4 @@ If you find an accessibility barrier, please [open an issue on GitHub](https://g
 - [Color Contrast Accessibility Best Practices](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/COLOR_CONTRAST_ACCESSIBILITY_BEST_PRACTICES.md)
 - [User Personalization and Accessibility Best Practices](https://github.com/mgifford/ACCESSIBILITY.md/blob/main/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.md)
 
-Last updated: 2026-12-09
+Last updated: 2026-12-29

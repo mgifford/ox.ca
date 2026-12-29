@@ -29,5 +29,5 @@ Read these files before making any change. They are the authoritative source of 
 - **One `<h1>` per page**; nest headings in order with no skips.
 - **en-CA spelling** for root-site content; slide decks follow CivicActions style (American spelling) per `presentations/AGENTS.md`.
 - **Descriptive link text** and `alt` text on every image.
-- **Run `npm run qa:all`** (links, HTML validation, accessibility scan) before opening a PR.
+- **Run `npm run qa:all`** (links, HTML validation, spelling) before opening a PR.
 - Keep the landing page lightweight: no trackers, heavy embeds, or autoplay media.

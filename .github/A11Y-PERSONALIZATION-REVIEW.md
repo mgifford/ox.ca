@@ -88,7 +88,7 @@ pa11y-ci runs with `|| true`, so a green accessibility check currently proves on
 
 ## Residual work
 
-- [ ] Make pa11y-ci blocking, or add axe-core to CI for `/`, `/accessibility/`, and `/404.html` in light and dark.
+- [x] Make pa11y-ci blocking, or add axe-core to CI for `/`, `/accessibility/`, and `/404.html` in light and dark. Done 2026-12-29: axe-core replaced pa11y-ci and blocks on new failures.
 - [ ] Test in Firefox and Safari, with a dark forced-colours palette, and with real screen readers. Chromium emulation is not native OS testing.
 - [ ] Give the presentation decks their own review; they have separate accessibility notes and are excluded from this statement.
 - [ ] Decide whether to update the `theme-color` meta tag when a visitor overrides the system theme. This affects browser chrome only.
