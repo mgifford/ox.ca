@@ -195,6 +195,7 @@ html, .lightmode {
   --code-bg: #F0F0F0;
   --table-striped-bg: #F0F0F0;
   --link-fg: #005EA2;
+  --on-link-fg: #ffffff;
   --visited-fg: #1A4480;
   --note-bg: #eef2f6;
   --note-border: #c7d1dc;
@@ -231,6 +232,7 @@ html, .lightmode {
     --code-bg: #333333;
     --table-striped-bg: #2a2a2a;
     --link-fg: #73B3E7;
+    --on-link-fg: #171717;
     --visited-fg: #FFBC78;
     --note-bg: #222933;
     --note-border: #3a4452;
@@ -272,6 +274,7 @@ html, .lightmode {
   --code-bg: #333333;
   --table-striped-bg: #2a2a2a;
   --link-fg: #73B3E7;
+  --on-link-fg: #171717;
   --visited-fg: #FFBC78;
   --can-invert-filter: invert(1);
   --h1-h2-fg: #ffffff;
@@ -629,7 +632,7 @@ body.offline .slide .notes .notes-offline-indicator::before {
   height: 2.1em;
   border-radius: 999px;
   background: var(--link-fg);
-  color: #fff;
+  color: var(--on-link-fg);
   display: grid;
   place-items: center;
   font-weight: 700;
@@ -656,7 +659,7 @@ body.offline .slide .notes .notes-offline-indicator::before {
   border: none;
   padding: 0 1em;
   background: var(--link-fg);
-  color: #fff;
+  color: var(--on-link-fg);
   font-weight: 700;
   font-size: 0.75em;
   letter-spacing: 0.1em;
