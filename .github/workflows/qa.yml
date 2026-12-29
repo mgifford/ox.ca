@@ -34,7 +34,9 @@ jobs:
       - name: Run lychee-action link checker
         uses: lycheeverse/lychee-action@v2
         with:
-          args: "--config .lychee.toml --root-dir . --exclude-path '^fixing/' --exclude-path 'whisper-demo-slides.html' --exclude 'file://.*/accessibility$' --exclude 'file://.*/procurement-fosdem26-handout2\\.html$' './**/*.md' './presentations/**/*.html' --exclude .git --exclude node_modules --exclude _site --format markdown"
+          # --exclude matches URLs, and an unescaped dot matches any character: ".git"
+          # skipped every github.com and github.io link. Skip folders with --exclude-path.
+          args: "--config .lychee.toml --root-dir . --exclude-path '^fixing/' --exclude-path '(^|/)(\\.git|node_modules|_site)/' --exclude-path 'whisper-demo-slides.html' --exclude 'file://.*/accessibility$' --exclude 'file://.*/procurement-fosdem26-handout2\\.html$' './**/*.md' './presentations/**/*.html' --format markdown"
           lycheeVersion: v0.24.2
 
   spell-check:
