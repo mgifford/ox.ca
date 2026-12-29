@@ -180,6 +180,17 @@ Note:
 
 ---
 
+::iframe title:Drupal MCP
+https://web.archive.org/web/20260906025804/https://drupalmcp.io/en
+
+Archived copy from September 6, 2026. The live site is now offline.
+::
+
+Note:
+- Note this hasn't been tested to see if it works
+
+---
+
 ::iframe title:WCAG MCP
 https://mcp.so/servers/accessibilitymcp
 ::
