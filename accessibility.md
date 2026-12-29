@@ -4,7 +4,7 @@ title: Accessibility
 description: How ox.ca targets WCAG 2.2 AA, including keyboard support, display preferences, reduced motion, known limitations, and how to report a barrier.
 permalink: /accessibility/
 sitemap: true
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-29
 ---
 
 # Accessibility
@@ -44,7 +44,7 @@ Accessibility is a subset of quality. This site targets [WCAG 2.2 Level AA](http
 
 ## Automated testing
 
-This site is checked on every push with:
+This site is checked on every pull request, and on every push to the main branch, with:
 
 - [axe-core](https://github.com/dequelabs/axe-core) — automated checks for WCAG 2.2 A and AA rules in light and dark mode, on the main pages and four presentation decks. New failures stop the check; automated rules cover only part of WCAG
 - [html-validate](https://html-validate.org/) — structural HTML validation
@@ -53,6 +53,13 @@ This site is checked on every push with:
 - [SEO/AEO checks](https://github.com/mgifford/ox.ca/blob/main/scripts/check-seo.mjs) — titles, descriptions, canonicals, JSON-LD, and sitemap scope
 
 Focus visibility in light, dark, and forced-colours modes, colour contrast, reflow, text spacing, and preference behaviour when storage is unavailable are checked manually; automated tools cannot detect those failures.
+
+### Where the axe-core check runs
+
+- **Settings:** the "Site check" step in [`quality.yml`](https://github.com/mgifford/ox.ca/blob/main/.github/workflows/quality.yml) lists the pages it tests
+- **Code:** a [shared action in tune-my-repos](https://github.com/mgifford/tune-my-repos/tree/main/.github/actions/site-check), used at a fixed commit
+- **Results:** open a pull request on GitHub, go to its Checks tab, select the "quality" job and read the summary
+- **Other projects:** the [tune-my-repos accessibility page](https://github.com/mgifford/tune-my-repos/blob/main/ACCESSIBILITY.md) lists my other repositories that use the same check
 
 ## Reporting an issue
 
