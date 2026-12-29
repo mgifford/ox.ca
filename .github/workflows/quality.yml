@@ -67,35 +67,24 @@ jobs:
           git ls-files "*.md" "*.markdown" \
             | xargs -r npx --yes cspell@latest lint --config ./cspell.json --no-progress --show-context --relative || true
 
-      - name: Start local server (serving _site)
-        run: |
-          if [ ! -d _site ]; then
-            echo "No _site directory found. Skipping server start." && exit 0
-          fi
-          python3 -m http.server 4173 --directory _site >/tmp/ci-server.log 2>&1 &
-          echo $! > /tmp/server.pid
-
-      - name: Wait for server readiness
-        if: always()
-        run: |
-          if [ ! -f /tmp/server.pid ]; then
-            echo "Server not started; skipping readiness check." && exit 0
-          fi
-          for i in {1..12}; do
-            if curl -fsS http://127.0.0.1:4173 >/dev/null; then exit 0; fi
-            sleep 2
-          done
-          echo "Server did not start" >&2
-          exit 1
-
-      - name: Accessibility scan (pa11y-ci)
-        if: always()
-        run: |
-          if [ -f /tmp/server.pid ]; then
-            npx --yes pa11y-ci --config .pa11yci-ci.json || true
-          else
-            echo "Skipping pa11y: server not running."
-          fi
+      # Blocks on new axe failures for WCAG 2.2 A and AA rules (light and dark mode),
+      # JavaScript errors, missing files and broken internal links. Problems already
+      # on ox.ca do not block. The job summary lists results that need a person.
+      # A pass does not show WCAG conformance.
+      - name: Site check
+        uses: mgifford/tune-my-repos/.github/actions/site-check@493c074b1216f657f92da3d1567ecab147f392b2
+        with:
+          site-dir: _site
+          pages: |
+            /
+            /accessibility/
+            /404.html
+            /presentations/
+            /p/
+            /presentations/a11y-sovereignty-fosdem26.html
+            /presentations/atag-fosdem26.html
+            /presentations/EAA-drupal4gov-eu26.html
+            /presentations/procurement-fosdem26.html
 
       - name: Static security checks (basic)
         run: |
@@ -108,17 +97,3 @@ jobs:
             echo "WARN: target=_blank without rel=\"noopener noreferrer\"." >&2
           fi
           exit ${HAS_ERRORS}
-
-      - name: Upload server log on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: server-log
-          path: /tmp/ci-server.log
-
-      - name: Stop local server
-        if: always()
-        run: |
-          if [ -f /tmp/server.pid ]; then
-            kill "$(cat /tmp/server.pid)" || true
-          fi

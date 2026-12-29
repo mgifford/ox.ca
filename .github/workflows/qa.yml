@@ -22,22 +22,6 @@ jobs:
       - name: Run html-validate
         run: npx html-validate --config .htmlvalidate.json "presentations/**/*.html"
 
-  accessibility:
-    name: Accessibility scan (pa11y)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Install pa11y-ci
-        run: npm install -g pa11y-ci
-      - name: Run pa11y-ci (scan built site)
-        run: |
-          if [ -f package.json ] && grep -q build package.json; then npm run build || true; fi
-          pa11y-ci --config .pa11yci.json || true
-
   link-check:
     name: Link check
     runs-on: ubuntu-latest
