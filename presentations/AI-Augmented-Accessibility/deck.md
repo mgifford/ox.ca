@@ -181,7 +181,9 @@ Note:
 ---
 
 ::iframe title:Drupal MCP
-https://drupalmcp.io/en
+https://web.archive.org/web/20260906025804/https://drupalmcp.io/en
+
+Archived copy from September 6, 2026. The live site is now offline.
 ::
 
 Note:
