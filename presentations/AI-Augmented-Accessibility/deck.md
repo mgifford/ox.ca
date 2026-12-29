@@ -180,15 +180,6 @@ Note:
 
 ---
 
-::iframe title:Drupal MCP
-https://drupalmcp.io/en
-::
-
-Note:
-- Note this hasn't been tested to see if it works
-
----
-
 ::iframe title:WCAG MCP
 https://mcp.so/servers/accessibilitymcp
 ::
